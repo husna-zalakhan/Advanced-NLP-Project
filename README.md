@@ -274,35 +274,79 @@ Together, this pattern identifies text that looks like an HTML tag.
 ### 5: Special Character Removal.
 ### 6. EXTRA WHITESPACE REMOVAL
 ### 7.NUMBER REMOVAL
-### STEP 8: EMOJI REMOVAL
-### STEP 9: FINAL WHITESPACE CLEANUP
+### 8: EMOJI REMOVAL
+### 9: FINAL WHITESPACE CLEANUP
 
 ### 10. Stopword Removal using NLTK
 Stopwords are common words that often carry less useful information for certain NLP tasks.
 Examples: the, is, am, are, of, in, to
 
-### Natural Language Toolkit.NLTK is a Python library used for processing and analyzing human language (text). It is commonly used in Natural Language Processing (NLP).
+### 11. Natural Language Toolkit.NLTK is a Python library used for processing and analyzing human language (text). It is commonly used in Natural Language Processing (NLP).
 ### Set: A set is a Python collection that stores unique values. We use it because checking whether a word belongs to a set is efficient.
 
+### Step 12: Stemming using Porter Stemmer: Stemming is an NLP technique that reduces words to their basic root-like form by removing prefixes or suffixes.
+For example:
+playing -->	play
+Notice that a stemmed word is not always a grammatically correct English word. For example, happiness becomes happi.
 
+### 13. Porter Stemmer is a popular stemming algorithm that removes common English word endings using a set of rules.
+We will use the Porter Stemmer provided by NLTK.
 
+### 14: Lemmatization using WordNet: Lemmatization is an NLP technique that reduces words to their correct dictionary form, called a lemma.
+For example: running-->	run
 
+Stemming vs. Lemmatization
+There is an important difference:
+### Stemming	                           Lemmatization
+Removes word endings using rules	   Finds the dictionary form
+May produce incomplete words	       Produces valid dictionary words
+Usually faster	                     Requires more linguistic information
 
+For example:
+- Stemming: studies → studi
+- Lemmatization: studies → study
 
+### WordNet is a large English lexical database that organizes words and their meanings.
+NLTK provides a WordNet lemmatizer that uses this database to find the dictionary form of words.
 
+Why create a separate column?
+We now have three useful versions:
+### Column	                           Purpose
+cleaned_text	           Text after cleaning and stopword removal
+stemmed_text	           Text processed using Porter Stemmer
+lemmatized_text        	 Text processed using WordNet
 
+### Text Normalization.
+### 15. Contraction Expansion: Contractions are shortened forms of words in English. They are commonly created by combining two words and removing some letters.
+ex: do not--> don't
 
+### 16. Repeated Character Removal.
+Sometimes people write words with extra repeated letters, especially in informal text or social media.
+Examples:
+Original	Normalized
+helloooo	hello
 
+### 17. Abbreviation Expansion: Abbreviations are shortened forms of words or phrases.
+Examples:
+Abbreviation	Full form
+USA	         United States of America
 
+### 18. Name Preservation and Normalization.
+1. What are named entities? Named entities are specific names of people, organizations, countries, cities, and other places.
+Examples:
+- People: Barack Obama, Cristiano Ronaldo
+- Organizations: United Nations, Google
+- Countries: Afghanistan, United States
+- Cities: Kabul, London
+### In NLP, names carry important information. We should avoid accidentally changing or removing them during text normalization.
 
+### train-test splitting?
+In machine learning, we divide our dataset into two parts:
+- Training set: Used to teach the machine learning model.
+- Testing set: Used to evaluate how well the model performs on data it hasn't seen during training.
 
-
-
-
-
-
-
-
+### stratified splitting: Stratification means preserving the original class proportions in both datasets.
+Since each category represents 25% of our original dataset, we want each category to represent 25% of both the training and testing sets.
 
 
 
