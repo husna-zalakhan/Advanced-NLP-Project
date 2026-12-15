@@ -1,10 +1,58 @@
 # Advanced-NLP-Project
 A complete Natural Language Processing project covering text preprocessing, tokenization, vocabulary creation, text representation and embeddings using the AG News dataset.
 
+# Complete NLP Text Preprocessing and Representation Pipeline
 Natural Language Processing (NLP) is a branch of Artificial Intelligence (AI) that enables computers to understand, interpret, process, and generate human language.
 
 Complete NLP Text Preprocessing and Representation Pipeline
 The main objective is to transform raw text into numerical representations that machine learning and deep learning models can understand.
+
+## Project Overview
+This project explores an end-to-end Natural Language Processing (NLP) pipeline, including text cleaning, normalization, tokenization, and text representation.
+
+## Dataset Information
+- Training dataset: 120,000 records
+- Testing dataset: 7,600 records
+- Columns: `text`, `label`
+
+### What are we building?
+I am not building a chatbot or a website in this project. I am building an NLP pipeline that takes raw news articles, processes their text, and converts that text into numerical representations that computers can understand and analyze.
+
+We are building an end-to-end NLP preprocessing and text representation pipeline.
+
+Think of it as a factory. Raw text enters the factory, passes through different processing stages, and comes out in numerical forms that can be used by machine learning algorithms.
+
+1. Raw news articles: Original text from the AG News dataset
+
+2. Text preprocessing: Cleaning, stopword removal, stemming, lemmatization and normalization
+
+3. Tokenization: Breaking text into smaller units called tokens
+
+4. Vocabulary and token IDs: Creating a vocabulary and assigning numerical IDs to tokens
+
+5. Text representation: One-Hot Encoding, Bag of Words, TF-IDF and Word2Vec
+
+6. Analysis and visualization: Compare representations, calculate cosine similarity and visualize embeddings using PCA and t-SNE
+
+### Raw text → Clean text → Tokens → Numbers → Analysis.
+
+
+## Learning Notes and Key Concepts
+
+##### 1. Exploratory Data Analysis (EDA) ####
+EDA stands for Exploratory Data Analysis. It is the process of examining and understanding a dataset before applying data preprocessing or machine learning.
+
+### a. Dataset Structure
+- **Row:** One individual record in a dataset.
+- **Column:** A feature or attribute describing the records.
+- **Feature:** Information used by a machine learning model.
+- **Label:** The category or answer that a model is expected to predict.
+- **DataFrame:** A two-dimensional table provided by the Pandas library.
+
+### b. Data Types
+- **object:** Used for text strings in this dataset.
+- **int64:** Used for integer values.
+
 
 What is Parquet?
 Parquet is a file format used to store structured data, similar to CSV and Excel.
@@ -28,4 +76,224 @@ Think of it like opening an Excel file for the first time and investigating:
 - Are there missing values?
 - Are there repeated records?
 - What does the data look like?
+
+Understanding your dataset
+You have two datasets:
+Dataset	   Rows	  Columns
+Training	120,000	  2
+Testing   	7,600  	2
+Your dataset contains two columns:
+- text: The actual news article or news text. This is the information our NLP project will process.
+- label: A numerical category assigned to each news article. It tells us which category the article belongs to.
+  
+
+### c. Class 
+A category that a machine learning model predicts. In your project, each label represents a class of news.
+
+Class distribution: Shows how many records belong to each class.
+
+Balanced dataset: A dataset in which the classes have approximately equal numbers of records.
+
+Imbalanced dataset: A dataset in which some classes have considerably more records than others.
+
+### Class Distribution
+
+The dataset contains four classes (labels 0, 1, 2, and 3).
+
+**Training dataset:**
+- Label 0: 30,000 records
+- Label 1: 30,000 records
+- Label 2: 30,000 records
+- Label 3: 30,000 records
+
+**Testing dataset:**
+- Label 0: 1,900 records
+- Label 1: 1,900 records
+- Label 2: 1,900 records
+- Label 3: 1,900 records
+
+**Observation:** Both datasets are perfectly balanced because all four classes contain equal numbers of records.
+
+
+### d. Missing Value Analysis
+- Missing value: A piece of information that is absent from a dataset.
+- NaN: Means "Not a Number." Pandas commonly uses it to represent missing data.
+- Data imputation: The process of filling missing values with replacement values, such as a mean, median, or another suitable value.
+  
+The `isnull().sum()` method was used to identify missing values.
+
+**Results:**
+- Training dataset: 0 missing values.
+- Testing dataset: 0 missing values.
+
+**Observation:** Both datasets are complete with no missing values in the `text` or `label` columns. Therefore, missing-value imputation is not required.
+
+
+### e. Duplicate Analysis
+
+The `duplicated().sum()` method was used to identify duplicate records.
+
+**Results:**
+- Training dataset: 0 duplicate records.
+- Testing dataset: 0 duplicate records.
+
+**Observation:** No duplicate records were found. Therefore, duplicate removal is not required.
+
+
+### f. Text Length Analysis
+
+The `str.len()` method was used to calculate the number of characters in each news article.
+
+**Results:**
+- Minimum text length: 100 characters
+- Maximum text length: 1,012 characters
+- Average text length: 236.48 characters
+
+**Observation:** The articles vary in length, with an average of approximately 236 characters.
+
+### g. Visualize text length distribution
+Before writing the code, understand this concept:
+
+Distribution: Shows how values are spread across a dataset.
+
+### Histogram: A graph that groups numerical values into ranges (called bins) and shows how many observations fall into each range.
+
+### Bar chart: A graph that uses rectangular bars to compare values between different categories.
+
+In our project:
+- X-axis: News category (labels 0, 1, 2, 3).
+- Y-axis: Number of news articles.
+- Each bar represents one category.
+
+### Text classification
+Text classification is an NLP task in which a computer learns to assign text to predefined categories.
+
+
+### 8. News Categories
+
+The dataset contains four news categories:
+
+| Label | Category |
+|---|---|
+| 0 | World |
+| 1 | Sports |
+| 2 | Business |
+| 3 | Sci/Tech |
+
+The category mapping was verified by examining sample news articles from each label.
+
+**Project Task:** This is a four-class text classification problem. The goal is to process news articles and represent their text in numerical formats for NLP analysis.
+
+### Exploratory Data Analysis
+Dataset structure
+
+Class distribution
+
+Missing values
+
+Duplicate records
+
+Text length statistics
+
+Text length histogram
+
+Class distribution visualization
+
+News category identification
+
+
+###### STEP 2 #########
+### Text preprocessing
+Now we are ready to begin the next major assignment section: Text Cleaning.
+
+Before writing code, we'll learn what text cleaning means, why it is important, and what types of unwanted content we need to remove.
+
+We will handle these operations one at a time:
+1. Convert text to lowercase.
+2. Remove HTML tags.
+3. Remove URLs.
+4. Remove punctuation.
+5. Remove special characters.
+6. Handle extra spaces and newlines.
+7. Handle numbers and emojis.
+
+
+### Convert text to lowercase: Lowercase conversion means changing all uppercase letters into lowercase letters.
+### Text normalization: The process of making text consistent by applying standard rules. Lowercase conversion is one example of normalization.
+
+
+### 1. Text Cleaning – Lowercase Conversion
+
+**Purpose:** Convert all uppercase letters into lowercase letters to make text consistent.
+
+**Python method:** `str.lower()`
+
+**Example:**
+
+Original:
+"Wall St. Bears Claw Back Into the Black"
+
+After conversion:
+"wall st. bears claw back into the black"
+
+
+
+### 2. Remove HTML tags
+HTML stands for HyperText Markup Language. It is used to structure content on web pages.
+
+Sometimes text collected from websites contains HTML tags that we don't need for NLP.
+
+### Regular Expressions (Regex): It is a pattern used to find specific text inside a string.
+
+For example, we can use a regex pattern to identify HTML tags and remove them.
+
+re	Python library for regular expressions
+re.sub()	Finds a pattern and replaces it
+"r""..."""	Creates a raw string, useful for regex patterns
+apply()	Applies a function to every value in a Pandas Series
+def	Defines a reusable Python function
+return	Sends the result back from a function
+
+Understanding the regex pattern:
+
+r"<[^>]+>"
+- < means find an opening angle bracket.
+- [^>] means match characters that are not >.
+- + means one or more characters.
+- > means find the closing angle bracket.
+Together, this pattern identifies text that looks like an HTML tag.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
