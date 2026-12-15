@@ -216,8 +216,7 @@ We will handle these operations one at a time:
 5. Remove special characters.
 6. Handle extra spaces and newlines.
 7. Handle numbers and emojis.
-
-
+   
 ### Convert text to lowercase: Lowercase conversion means changing all uppercase letters into lowercase letters.
 ### Text normalization: The process of making text consistent by applying standard rules. Lowercase conversion is one example of normalization.
 
@@ -235,8 +234,6 @@ Original:
 
 After conversion:
 "wall st. bears claw back into the black"
-
-
 
 ### 2. Remove HTML tags
 HTML stands for HyperText Markup Language. It is used to structure content on web pages.
@@ -262,11 +259,30 @@ r"<[^>]+>"
 - + means one or more characters.
 - > means find the closing angle bracket.
 Together, this pattern identifies text that looks like an HTML tag.
+### HTML Tag Removal
 
+**Purpose:** Remove HTML tags from text while preserving the actual textual content.
 
+**Python library:** `re`
 
+**Function:** `re.sub()`
 
+**Regex pattern:** `r"<[^>]+>"`
 
+### 3. URL Removal: URL stands for Uniform Resource Locator. It is the web address used to locate a resource on the internet.
+### 4. Remove punctuation
+### 5: Special Character Removal.
+### 6. EXTRA WHITESPACE REMOVAL
+### 7.NUMBER REMOVAL
+### STEP 8: EMOJI REMOVAL
+### STEP 9: FINAL WHITESPACE CLEANUP
+
+### 10. Stopword Removal using NLTK
+Stopwords are common words that often carry less useful information for certain NLP tasks.
+Examples: the, is, am, are, of, in, to
+
+### Natural Language Toolkit.NLTK is a Python library used for processing and analyzing human language (text). It is commonly used in Natural Language Processing (NLP).
+### Set: A set is a Python collection that stores unique values. We use it because checking whether a word belongs to a set is efficient.
 
 
 
