@@ -347,6 +347,79 @@ In machine learning, we divide our dataset into two parts:
 
 ### stratified splitting: Stratification means preserving the original class proportions in both datasets.
 Since each category represents 25% of our original dataset, we want each category to represent 25% of both the training and testing sets.
+stratify=y ensures that the training and testing datasets maintain approximately the same proportion of categories as the original dataset.
+
+### random_state controls the randomness when splitting the dataset.
+In simple words: It makes sure you get the same random split every time you run your code, as long as the data and other settings remain unchanged.
+
+
+##### STEP 3 ######
+### Tokenization: Tokenization is the process of breaking text into smaller pieces called tokens.
+These tokens can be sentences, words, characters, or subwords.
+
+1. Sentence tokenization
+Divides a paragraph into individual sentences.
+2. Word tokenization
+Divides text into individual words and punctuation marks.
+3. Character tokenization
+Divides text into individual characters, including spaces and punctuation.
+4. Subword tokenization
+Divides words into smaller meaningful or frequently occurring pieces. This is useful for handling unfamiliar and long words.
+5. Byte-level tokenization
+Converts text into bytes (numerical values representing text characters). This helps computers process text at the byte level, including different languages and symbols.
+
+In WordPiece, ## indicates that a token is a continuation of the previous token, not the beginning of a new word.
+tokenization
+     ↓
+token + ##ization
+Together, they represent the original word tokenization.
+
+### Subword Tokenization Algorithms
+Now we will study and compare three important subword algorithms:
+1. BPE (Byte Pair Encoding)
+2. WordPiece
+3. Unigram
+
+### BPE (Byte Pair Encoding): BPE repeatedly merges the most frequent adjacent character or token pairs to build a vocabulary.
+Example: l o w → lo w → low
+### Train BPE
+BPE (Byte Pair Encoding) learns by repeatedly merging frequently occurring adjacent tokens.
+
+### WordPiece: WordPiece builds a vocabulary by selecting subword units based on how useful they are for representing the training text.
+It is used by BERT.
+### Train WordPiece: WordPiece learns subword units based on how useful they are for representing the training data.
+
+### Unigram: Unigram starts with a large vocabulary and removes less useful tokens while keeping effective text segmentations.
+It is used by models such as T5 and ALBERT-related tokenization setups (SentencePiece Unigram is common in multilingual models).
+### Train Unigram: Unigram begins with a larger set of candidate subwords and removes less useful pieces.
+
+- BPE: Frequency (what appears often?)
+- WordPiece: Usefulness (which pieces are useful?)
+- Unigram: Probability (which split is most likely?)
+
+- Algorithm	Main characteristic
+BPE	Merges frequent adjacent token pairs.
+WordPiece	Uses subword units selected for their usefulness.
+Unigram	Selects likely segmentations using a probabilistic model.
+
+### unique tokens: A unique token is a distinct token that appears at least once in the tokenization results.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
